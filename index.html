@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9d9e8">
+<title>A Surprise for Skyaala Di</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Georgia,serif;background:linear-gradient(145deg,#fff0f6,#f5eaff,#fff8ed);color:#713b5a;min-height:100vh;text-align:center;overflow-x:hidden}
+.screen{display:none;min-height:100vh;padding:34px 18px;align-items:center;justify-content:center;flex-direction:column}.screen.active{display:flex}
+.panel{width:min(100%,480px);padding:30px 22px;border:1px solid #ffffffb8;border-radius:28px;background:#ffffffa8;box-shadow:0 15px 45px #b76b9130;backdrop-filter:blur(8px)}
+h1{font-size:clamp(2rem,8vw,3.3rem);margin:10px 0;color:#b34d7e;text-shadow:0 3px 0 #fff}
+h2{font-size:1.6rem;color:#a94c79} p{font-size:1.08rem;line-height:1.65}
+button{border:0;border-radius:999px;padding:14px 23px;margin:10px 5px;background:linear-gradient(100deg,#d96c9c,#a77bd4);color:white;font-size:1rem;font-weight:bold;box-shadow:0 7px 18px #a45b8b40;cursor:pointer}
+input{width:min(100%,280px);padding:14px;border:2px solid #e7a8c6;border-radius:14px;font-size:1rem;text-align:center;outline:none;background:#fff}
+.small{font-size:.9rem;color:#94627b}.heart{font-size:2rem;animation:pulse 1.4s infinite}.float{position:fixed;bottom:-40px;animation:rise 9s linear infinite;opacity:.7;pointer-events:none}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}} @keyframes pulse{50%{transform:scale(1.18)}} @keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.gift{font-size:5rem;animation:pulse 1.5s infinite}.cake-wrap{margin:22px auto 8px;cursor:pointer;user-select:none;position:relative;width:230px;height:210px;animation:pop .7s ease}
+.cake{position:absolute;bottom:15px;left:20px;width:190px;height:105px;background:linear-gradient(#ffc4da 0 22%,#f28db5 22% 100%);border-radius:18px 18px 25px 25px;box-shadow:inset 0 -12px #d96d9c,0 12px 20px #b75c7c30}
+.cake:before{content:"";position:absolute;top:-22px;left:0;width:190px;height:45px;background:#fff0f6;border-radius:50%;box-shadow:inset 0 -7px #f4a8c5}
+.cake:after{content:"♡  ♡  ♡";position:absolute;top:38px;left:35px;color:#fff;font-size:25px;letter-spacing:8px}
+.candle{position:absolute;z-index:2;bottom:142px;left:108px;width:13px;height:45px;border-radius:5px;background:repeating-linear-gradient(45deg,#fff 0 7px,#d77ca4 7px 13px)}
+.flame{position:absolute;bottom:187px;left:106px;font-size:26px;animation:pulse .6s infinite}
+.slice{display:none;position:absolute;z-index:4;bottom:30px;right:2px;width:72px;height:65px;background:#f5a4c4;border:5px solid #fff0f6;border-radius:10px 18px 12px 8px;transform:rotate(18deg);box-shadow:0 8px 14px #a45b8b30}
+.cake-wrap.cut .slice{display:block;animation:pop .5s ease}.cake-wrap.cut .flame{display:none}.cake-wrap.cut .candle{opacity:.5}
+.bunny{font-size:2.5rem;display:inline-block;margin:5px;animation:pulse 2s infinite}
+.confetti{font-size:1.7rem;letter-spacing:7px;line-height:2}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="decor"></div>
+<section id="welcome" class="screen active"><div class="panel">
+<div class="gift">💝</div><p class="small">A LITTLE SECRET SURPRISE</p>
+<h1>For Skyaala Di</h1><p>Someone has prepared a little world of happiness just for you. ✨</p>
+<button onclick="show('lock')">UNLOCK YOUR SURPRISE 🔐</button>
+</div></section>
+<section id="lock" class="screen"><div class="panel">
+<div class="heart">🔐</div><h2>Only the Birthday Queen!</h2><p>Enter your secret password to open your surprise.</p>
+<input id="pass" type="password" placeholder="Enter secret password" autocomplete="off">
+<br><button onclick="unlock()">UNLOCK ❤️</button><p id="error" class="small" aria-live="polite"></p>
+</div></section>
+<section id="party" class="screen"><div class="panel">
+<div class="confetti">✨ 🎉 ✨ 🎈 ✨</div><div class="bunny">🐰 🐰</div>
+<p class="small">TODAY IS ALL ABOUT YOU</p><h1>HAPPY BIRTHDAY<br>SKYAALA DI! ❤️</h1>
+<p>Wishing you endless happiness, laughter, beautiful memories and all the lovely things you deserve.</p>
+<div class="cake-wrap" id="cake" onclick="cutCake()" role="button" tabindex="0" aria-label="Tap the cake to cut it">
+<div class="flame">🔥</div><div class="candle"></div><div class="cake"></div><div class="slice"></div>
+</div>
+<h2 id="cakeText">Tap the cake to cut it! 🎂</h2>
+<button onclick="cutCake()">CUT YOUR CAKE 🎂</button>
+<p class="small">Make a wish, Birthday Queen! 🌟</p>
+<div class="confetti">🌸 💗 🎊 🌷 💗</div>
+<button onclick="show('final')">ONE MORE SURPRISE 🎁</button>
+</div></section>
+<section id="final" class="screen"><div class="panel">
+<div class="gift">💐</div><h1>Lots of Love ❤️</h1>
+<p>Keep smiling, keep shining and always stay as wonderful as you are.</p>
+<div class="heart">💖</div><h2>BY THE ARYAN 🥰</h2>
+<p class="confetti">✨ 🌷 🦋 🌷 ✨</p><button onclick="show('welcome')">REPLAY MY SURPRISE</button>
+</div></section>
+<script>
+const SECRET = "SKY QUEEN";
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function unlock(){const v=document.getElementById('pass').value.trim();if(v.toUpperCase()===SECRET){document.getElementById('error').textContent='';document.getElementById('pass').value='';show('party')}else{document.getElementById('error').textContent='Oops! Try again, Birthday Queen! 💗'}}
+function cutCake(){const c=document.getElementById('cake');if(c.classList.contains('cut'))return;c.classList.add('cut');document.getElementById('cakeText').textContent='YAYYY! HAPPY BIRTHDAY, SKYAALA DI! 🎉';const burst=document.createElement('div');burst.className='confetti';burst.textContent='🎉 ✨ 🎊 💖 🎉';c.after(burst);setTimeout(()=>burst.remove(),3500)}
+document.getElementById('cake').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cutCake()}});
+const deco=document.getElementById('decor');const symbols=['💗','✨','🌸','🦋'];for(let i=0;i<14;i++){const s=document.createElement('span');s.className='float';s.textContent=symbols[i%symbols.length];s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*8)+'s';s.style.fontSize=(16+Math.random()*15)+'px';deco.appendChild(s)}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+</script>
+</body></html>
